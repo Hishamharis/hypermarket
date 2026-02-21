@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.14, pytest-8.0.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pytest.ini
+plugins: Faker-23.2.1, asyncio-0.23.5, anyio-4.12.1
+asyncio: mode=Mode.AUTO
+collecting ... collected 1 item
+
+tests/test_inventory.py::test_create_category FAILED                     [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_create_category _____________________________
+tests/test_inventory.py:11: in test_create_category
+    assert response.status_code == 201
+E   assert 404 == 201
+E    +  where 404 = <Response [404 Not Found]>.status_code
+---------------------------- Captured stdout setup -----------------------------
+[2m2026-02-20T17:28:09.873185Z[0m [1mUser logged in                [0m [36muser_id[0m=[35m8c51b66b-127a-488b-8c4b-eb10f9405826[0m [36musername[0m=[35madmin_test[0m
+[2m2026-02-20T17:28:09.874427Z[0m [1mrequest                       [0m [36mduration_ms[0m=[35m605.03[0m [36mip[0m=[35m127.0.0.1[0m [36mmethod[0m=[35mPOST[0m [36mpath[0m=[35m/api/auth/login[0m [36mstatus_code[0m=[35m200[0m
+------------------------------ Captured log setup ------------------------------
+WARNING  passlib.handlers.bcrypt:bcrypt.py:622 (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+----------------------------- Captured stdout call -----------------------------
+[2m2026-02-20T17:28:09.879190Z[0m [1mrequest                       [0m [36mduration_ms[0m=[35m2.04[0m [36mip[0m=[35m127.0.0.1[0m [36mmethod[0m=[35mPOST[0m [36mpath[0m=[35m/api/inventory/categories[0m [36mstatus_code[0m=[35m404[0m
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/passlib/utils/__init__.py:854
+  /usr/local/lib/python3.11/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+app/api/routes/reports.py:140
+  /app/app/api/routes/reports.py:140: DeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    period: str = Query("daily", regex="^(daily|weekly|monthly)$"),
+
+../usr/local/lib/python3.11/site-packages/_pytest/config/__init__.py:1396
+  /usr/local/lib/python3.11/site-packages/_pytest/config/__init__.py:1396: PytestConfigWarning: Unknown config option: asyncio_default_fixture_loop_scope
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_inventory.py::test_create_category - assert 404 == 201
+======================== 1 failed, 3 warnings in 5.18s =========================
